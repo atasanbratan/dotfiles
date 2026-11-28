@@ -1,0 +1,63 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "spacing": 4,
+  "modules-left": ["hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right": ["tray", "pulseaudio", "network", "network#speed", "cpu", "memory", "backlight", "battery"],
+
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": { "active": "\uf111", "default": "\uf10c", "empty": "\uf10c" },
+    "persistent-workspaces": { "*": 5 },
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
+  },
+  "hyprland/window": { "max-length": 60, "separate-outputs": true },
+
+  "clock": {
+    "format": "{:%a %d %b  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+  "cpu":    { "format": "\uf2db {usage}%", "interval": 3, "on-click": "kitty -e btop" },
+  "memory": { "format": "\uefc5 {percentage}%", "interval": 5, "on-click": "kitty -e btop" },
+  "backlight": {
+    "format": "󰃠 {percent}%",
+    "on-scroll-up": "brightnessctl set 5%+",
+    "on-scroll-down": "brightnessctl set 5%-",
+    "on-click": "brightnessctl set 100%",
+    "on-click-right": "brightnessctl set 30%"
+  },
+  "battery": {
+    "interval": 5,
+    "states": { "warning": 25, "critical": 10 },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "\uf1e6 {capacity}%",
+    "tooltip-format": "{timeTo}  ({power:.1f} W)",
+    "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"]
+  },
+  "network#speed": {
+    "interface": "wl*",
+    "interval": 2,
+    "format": "\uf063 {bandwidthDownBytes} \uf062 {bandwidthUpBytes}",
+    "format-disconnected": "",
+    "tooltip-format": "{ifname}: down {bandwidthDownBits}, up {bandwidthUpBits}",
+    "min-length": 20
+  },
+  "network": {
+    "format-wifi": "󰖩 {essid}",
+    "format-ethernet": "󰈀 wired",
+    "format-disconnected": "󰖪 off",
+    "tooltip-format": "{ifname} {ipaddr}",
+    "on-click": "kitty -e nmtui-go"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 mute",
+    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
+    "on-click": "pavucontrol"
+  },
+  "tray": { "spacing": 8 }
+}

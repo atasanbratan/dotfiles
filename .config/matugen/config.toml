@@ -1,0 +1,39 @@
+# Colors generated from the current wallpaper (run by ~/.config/hypr/Scripts/wallpaper.sh)
+[config]
+
+[templates.hyprland]
+input_path  = '~/.config/matugen/templates/hypr-colors.lua'
+output_path = '~/.config/hypr/colors.lua'
+post_hook   = 'hyprctl reload >/dev/null'
+
+[templates.waybar]
+input_path  = '~/.config/matugen/templates/waybar-colors.css'
+output_path = '~/.config/waybar/colors.css'
+post_hook   = 'pkill -SIGUSR2 -x waybar'
+
+[templates.kitty]
+input_path  = '~/.config/matugen/templates/kitty-colors.conf'
+output_path = '~/.config/kitty/current-theme.conf'
+post_hook   = 'pkill -SIGUSR1 -x kitty'
+
+[templates.fuzzel]
+input_path  = '~/.config/matugen/templates/fuzzel-colors.ini'
+output_path = '~/.config/fuzzel/colors.ini'
+
+[templates.dunst]
+input_path  = '~/.config/matugen/templates/dunst-colors.conf'
+output_path = '~/.config/dunst/dunstrc.d/50-colors.conf'
+post_hook   = 'dunstctl reload'
+
+[templates.rmpc]
+input_path  = '~/.config/matugen/templates/rmpc.ron'
+output_path = '~/.config/rmpc/themes/matugen.ron'
+
+[templates.hyprlock]
+input_path  = '~/.config/matugen/templates/hyprlock-colors.conf'
+output_path = '~/.config/hypr/hyprlock-colors.conf'
+
+[templates.cava]
+input_path  = '~/.config/matugen/templates/cava.conf'
+output_path = '~/.config/cava/config'
+post_hook   = 'pkill -USR1 -x cava'
