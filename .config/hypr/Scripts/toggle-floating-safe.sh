@@ -2,7 +2,7 @@
 # togglefloating, then clamp+recenter so stale cached floating geometry
 # can't leave the window poking up behind the reserved top-bar area.
 
-hyprctl dispatch togglefloating >/dev/null
+hyprctl dispatch 'hl.dsp.window.float({ action = "toggle" })' >/dev/null
 
 active=$(hyprctl activewindow -j)
 floating=$(jq -r '.floating' <<< "$active")
@@ -25,6 +25,6 @@ resize=false
 [ "$win_w" -gt "$avail_w" ] && win_w=$((avail_w * 90 / 100)) && resize=true
 [ "$win_h" -gt "$avail_h" ] && win_h=$((avail_h * 90 / 100)) && resize=true
 
-[ "$resize" = true ] && hyprctl dispatch resizewindowpixel "exact $win_w $win_h,address:$addr" >/dev/null
+[ "$resize" = true ] && hyprctl dispatch "hl.dsp.window.resize({ x = $win_w, y = $win_h })" >/dev/null
 
-hyprctl dispatch centerwindow 1 >/dev/null
+hyprctl dispatch 'hl.dsp.window.center()' >/dev/null

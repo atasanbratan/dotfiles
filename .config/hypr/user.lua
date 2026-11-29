@@ -72,11 +72,11 @@ bind(M .. " + B", hl.dsp.exec_cmd(scripts .. "/browser-launcher.sh"), "Browser")
 bind(M .. " + H", hl.dsp.exec_cmd(scripts .. "/keybinds-cheatsheet.sh"), "Keybind cheatsheet")
 
 -- Window management (SUPER+Q, arrows focus, mouse drag/resize are in the defaults)
-bind(M .. " + W", hl.dsp.exec_cmd(scripts .. "/toggle-floating-safe.sh"), "Toggle floating")
+bind(M .. " + W", hl.dsp.exec_cmd(scripts .. "/toggle-floating-safe.sh"), "Float / tile window")
 bind(M .. " + F", hl.dsp.window.fullscreen(), "Toggle fullscreen")
-bind("ALT + Tab", hl.dsp.window.cycle_next(), "Cycle focus")
-bind(M .. " + Tab", hl.dsp.focus({ workspace = "m+1" }), "Workspace up")
-bind(M .. " + SHIFT + Tab", hl.dsp.focus({ workspace = "m-1" }), "Workspace down")
+bind("ALT + Tab", hl.dsp.window.cycle_next(), "Focus next window")
+bind(M .. " + Tab", hl.dsp.focus({ workspace = "m+1" }), "Next workspace on this screen")
+bind(M .. " + SHIFT + Tab", hl.dsp.focus({ workspace = "m-1" }), "Previous workspace on this screen")
 
 bind(M .. " + SHIFT + right", hl.dsp.window.resize({ x = 30,  y = 0,   relative = true }), "Resize right", { repeating = true })
 bind(M .. " + SHIFT + left",  hl.dsp.window.resize({ x = -30, y = 0,   relative = true }), "Resize left",  { repeating = true })
@@ -100,8 +100,8 @@ bind(M .. " + SHIFT + CTRL + up",    move_window("up",     0, -30), "Move window
 bind(M .. " + SHIFT + CTRL + down",  move_window("down",   0,  30), "Move window down")
 
 -- Move/resize with keys + mouse
-bind(M .. " + Z", hl.dsp.window.drag(),   "Move window (key)",   { mouse = true })
-bind(M .. " + X", hl.dsp.window.resize(), "Resize window (key)", { mouse = true })
+bind(M .. " + Z", hl.dsp.window.drag(),   "Move window (hold + mouse)",   { mouse = true })
+bind(M .. " + X", hl.dsp.window.resize(), "Resize window (hold + mouse)", { mouse = true })
 
 -- Screenshots
 local shots = "HYPRSHOT_DIR=~/Pictures/Screenshots hyprshot -m "

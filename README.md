@@ -15,6 +15,18 @@ cd ~/dotfiles
 `~/.dotfiles-backup-<date>`), replaces `/home/ata` with your home folder, and enables mpd.
 Then check the "Adjust on the new machine" section below.
 
+## Update
+
+```sh
+cd ~/dotfiles && ./sync.sh            # copy changed configs from $HOME, check, commit, push
+./sync.sh --dry-run                   # only show what changed
+./sync.sh --add .config/foo/bar.conf  # start tracking a new file
+```
+
+Before committing, `sync.sh` runs `hypr-lint`, which finds old Hyprland command formats,
+and scans the changes for private data (keys, logins, emails, IP addresses).
+Helpers in `.local/bin`: `hypr-lint`, and `hl-ls hl.dsp.window`, which lists Hyprland Lua names.
+
 ---
 
 ## Files
@@ -90,11 +102,13 @@ Also:
 
 | Key | Action |
 |---|---|
+| `Super+H` | Keybind cheatsheet (all keys, grouped) |
 | `Super+D` | Launcher (fuzzel) |
 | `Super+E` | File manager (yazi) |
 | `Super+L` | Lock screen |
 | `Super+T` | Network (nmtui-go) |
 | `Super+O` / `Super+Shift+O` | Show last notification / dismiss all |
+| `Super+W` | Float / tile window |
 | `Super+Shift+W` | Hide/show bar |
 | `Super+Shift+M` | Music (rmpc) |
 | `Super+Shift+C` | Toggle clock + visualizer |

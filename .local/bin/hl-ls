@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# hl-ls [lua-expr]: list what's inside a Hyprland Lua value, e.g. `hl-ls hl.dsp.window`.
+# Needed because `hyprctl eval` only ever prints "ok", never a result.
+expr=${1:-hl}
+out=$(mktemp)
+res=$(hyprctl eval "local t = $expr
+local r = {}
+if type(t) == 'table' then
+  for k, v in pairs(t) do r[#r+1] = tostring(k) .. '  (' .. type(v) .. ')' end
+  table.sort(r)
+else r = { tostring(t) .. '  (' .. type(t) .. ')' } end
+local f = io.open('$out', 'w') f:write(table.concat(r, '\n') .. '\n') f:close()")
+if [[ $res != ok ]]; then echo "$res" >&2; rm -f "$out"; exit 1; fi
+cat "$out"; rm -f "$out"

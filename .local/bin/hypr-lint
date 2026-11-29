@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# hypr-lint [dir...]: find Hyprland commands that 0.57 (Lua config) no longer accepts.
+#   bad:  hyprctl dispatch togglefloating / hyprctl keyword ... / hyprctl dispatch exec ...
+#   good: hyprctl dispatch 'hl.dsp.window.float({ action = "toggle" })' / hyprctl eval '<lua>'
+# Exit 1 if anything is found. Scans scripts and live config (.sh .lua .jsonc .css .py);
+# old hyprlang *.conf leftovers in ~/.config/hypr are not loaded, so they're skipped.
+dirs=("$@"); [[ ${#dirs[@]} -eq 0 ]] && dirs=("$HOME/.config/hypr" "$HOME/.config/waybar")
+if grep -rnE --include='*.sh' --include='*.lua' --include='*.jsonc' --include='*.css' --include='*.py' \
+     'hyprctl[[:space:]]+(keyword[[:space:]]|dispatch[[:space:]]+[a-z])' "${dirs[@]}"; then
+  echo "hypr-lint: old Hyprland command format above; use hyprctl dispatch 'hl.dsp.…' or hyprctl eval (names: hl-ls hl.dsp)" >&2
+  exit 1
+fi
+exit 0
