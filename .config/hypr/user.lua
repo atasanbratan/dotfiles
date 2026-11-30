@@ -70,8 +70,23 @@ end
 bind(M .. " + C", hl.dsp.exec_cmd("code"), "VS Code")
 bind(M .. " + B", hl.dsp.exec_cmd(scripts .. "/browser-launcher.sh"), "Browser")
 bind(M .. " + H", hl.dsp.exec_cmd(scripts .. "/keybinds-cheatsheet.sh"), "Keybind cheatsheet")
--- Handy's own global shortcut can't grab keys on Wayland, so Hyprland forwards it
-bind("CTRL + space", hl.dsp.exec_cmd("handy --toggle-transcription"), "Handy: start/stop dictation")
+-- Handy's own global shortcut can't grab keys on Wayland, so Hyprland forwards it.
+-- Push-to-talk: pressing Ctrl+Space toggles on, releasing Space toggles off.
+-- The release bind ignores mods (works if Ctrl is let go first), doesn't eat the key,
+-- and only acts while dictating, so normal typing is untouched.
+local handy_rec = false
+bind("CTRL + space", function ()
+  if handy_rec then return end
+  handy_rec = true
+  hl.exec_cmd("handy --toggle-transcription")
+end, "Handy: hold to dictate")
+local function handy_stop()
+  if not handy_rec then return end
+  handy_rec = false
+  hl.exec_cmd("handy --toggle-transcription")
+end
+bind("CTRL + space", handy_stop, "Handy: stop dictation (release)", { release = true, non_consuming = true })
+bind("space", handy_stop, "Handy: stop dictation (release)", { release = true, ignore_mods = true, non_consuming = true })
 
 -- Window management (SUPER+Q, arrows focus, mouse drag/resize are in the defaults)
 bind(M .. " + W", hl.dsp.exec_cmd(scripts .. "/toggle-floating-safe.sh"), "Float / tile window")
