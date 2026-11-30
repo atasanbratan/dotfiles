@@ -176,6 +176,7 @@ hl.curve("almostLinear",   { type = "bezier", points = { {0.5, 0.5},   {0.75, 1}
 hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1}     } })
 
 -- Default springs
+hl.curve("overshot",       { type = "bezier", points = { {0.05, 0.9},  {0.1, 1.1}   } }) -- slight bounce past the end
 hl.curve("easy",           { type = "spring", mass = 1, stiffness = 238.1191, damping = 24.21279333 })
 
 hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
@@ -191,9 +192,10 @@ hl.animation({ leaf = "layersIn",      enabled = true,  speed = 4,    bezier = "
 hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.5,  bezier = "linear",       style = "fade" })
 hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 1.79, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true,  speed = 3.5,  bezier = "easeOutQuint", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 3.5,  bezier = "easeOutQuint", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 3.0,  bezier = "easeOutQuint", style = "fade" })
+-- Workspace switch: bouncy slide (try others live: Scripts/ws-anim.sh). Lower speed = faster.
+hl.animation({ leaf = "workspaces",    enabled = true,  speed = 3,    bezier = "overshot",     style = "slide" })
+hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 3,    bezier = "overshot",     style = "slide" })
+hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 3,    bezier = "overshot",     style = "slide" })
 hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
 
 -- Ref https://wiki.hypr.land/configuring/core/rules/workspace-rules/

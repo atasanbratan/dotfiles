@@ -42,6 +42,7 @@ Helpers in `.local/bin`: `hypr-lint`, and `hl-ls hl.dsp.window`, which lists Hyp
 | `hyprpaper.conf` | Wallpaper (hyprpaper 0.8 block format) |
 | `Scripts/wallpaper.sh` | Wallpaper switching (images + live videos) and color generation |
 | `Scripts/clock-cava.sh` | Toggle tty-clock + cava |
+| `Scripts/ws-anim.sh` | Try workspace-switch animations live (fuzzel list); saved one is bouncy slide in `hyprland.lua` |
 
 ### Bar, launcher, notifications, terminal
 
