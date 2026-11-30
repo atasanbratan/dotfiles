@@ -70,6 +70,8 @@ end
 bind(M .. " + C", hl.dsp.exec_cmd("code"), "VS Code")
 bind(M .. " + B", hl.dsp.exec_cmd(scripts .. "/browser-launcher.sh"), "Browser")
 bind(M .. " + H", hl.dsp.exec_cmd(scripts .. "/keybinds-cheatsheet.sh"), "Keybind cheatsheet")
+-- Handy's own global shortcut can't grab keys on Wayland, so Hyprland forwards it
+bind("CTRL + space", hl.dsp.exec_cmd("handy --toggle-transcription"), "Handy: start/stop dictation")
 
 -- Window management (SUPER+Q, arrows focus, mouse drag/resize are in the defaults)
 bind(M .. " + W", hl.dsp.exec_cmd(scripts .. "/toggle-floating-safe.sh"), "Float / tile window")
