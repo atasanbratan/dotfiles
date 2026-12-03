@@ -29,8 +29,9 @@ window#waybar {
 
 #window { padding: 0 10px; color: @dim; }
 #clock  { color: @primary; font-weight: bold; }
+#language { color: @primary; font-weight: bold; }
 
-#cpu, #memory, #network, #network.speed, #pulseaudio, #backlight, #battery, #tray {
+#language, #cpu, #memory, #network, #network.speed, #pulseaudio, #backlight, #battery, #tray {
   padding: 0 10px;
 }
 #network.speed { color: @dim; }

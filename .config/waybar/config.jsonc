@@ -5,7 +5,7 @@
   "spacing": 4,
   "modules-left": ["hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
-  "modules-right": ["tray", "pulseaudio", "network", "network#speed", "cpu", "memory", "backlight", "battery"],
+  "modules-right": ["tray", "hyprland/language", "pulseaudio", "network", "network#speed", "cpu", "memory", "backlight", "battery"],
 
   "hyprland/workspaces": {
     "format": "{icon}",
@@ -58,6 +58,10 @@
     "format-muted": "󰝟 mute",
     "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
     "on-click": "pavucontrol"
+  },
+  "hyprland/language": {
+    "format": "󰌌 {short}",
+    "tooltip-format": "{long}"
   },
   "tray": { "spacing": 8 }
 }
