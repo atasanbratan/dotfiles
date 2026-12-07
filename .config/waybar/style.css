@@ -31,7 +31,7 @@ window#waybar {
 #clock  { color: @primary; font-weight: bold; }
 #language { color: @primary; font-weight: bold; }
 
-#language, #bluetooth, #cpu, #memory, #network, #pulseaudio, #backlight, #battery, #tray {
+#language, #bluetooth, #cpu, #memory, #network, #network.speed, #pulseaudio, #backlight, #battery, #tray {
   padding: 0 9px;
   margin: 3px 0;
   border-radius: 8px;
@@ -47,6 +47,7 @@ window#waybar {
 
 #network.disconnected, #pulseaudio.muted, #bluetooth.off, #bluetooth.disabled { color: @outline; }
 #bluetooth.connected { color: @primary; }
+#network.speed { color: @dim; }
 #cpu.warning, #memory.warning, #battery.warning:not(.charging) { color: @tertiary; }
 #cpu.critical, #memory.critical { color: @error; }
 #battery.charging { color: @tertiary; animation: pulse 2s ease-in-out infinite; }
