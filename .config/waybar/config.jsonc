@@ -5,7 +5,7 @@
   "spacing": 4,
   "modules-left": ["hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
-  "modules-right": ["tray", "hyprland/language", "pulseaudio", "network", "network#speed", "cpu", "memory", "backlight", "battery"],
+  "modules-right": ["tray", "hyprland/language", "bluetooth", "pulseaudio", "network", "network#speed", "cpu", "memory", "backlight", "battery"],
 
   "hyprland/workspaces": {
     "format": "{icon}",
@@ -52,6 +52,17 @@
     "format-disconnected": "󰖪 off",
     "tooltip-format": "{ifname} {ipaddr}",
     "on-click": "kitty -e nmtui-go"
+  },
+  "bluetooth": {
+    "format": "󰂯",
+    "format-disabled": "󰂲",
+    "format-off": "󰂲",
+    "format-connected": "󰂱 {device_alias}",
+    "format-connected-battery": "󰂱 {device_alias} {device_battery_percentage}%",
+    "tooltip-format": "{controller_alias}\t{controller_address}\n{num_connections} connected",
+    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+    "on-click": "blueman-manager",
+    "on-click-right": "rfkill toggle bluetooth"
   },
   "pulseaudio": {
     "format": "{icon} {volume}%",
