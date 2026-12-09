@@ -1,0 +1,5 @@
+# Waybar provides the tray (StatusNotifierWatcher) on Hyprland.
+# kded6's own watcher steals it when a KDE app (e.g. Dolphin) starts kded6,
+# and every tray icon disappears. Keep it off.
+[Module-statusnotifierwatcher]
+autoload=false

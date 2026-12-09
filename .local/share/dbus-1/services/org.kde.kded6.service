@@ -1,0 +1,6 @@
+# Hyprland session: don't let KDE apps (Dolphin) start kded6.
+# kded6 takes org.kde.StatusNotifierWatcher from waybar and all tray icons vanish.
+# Delete this file to allow kded6 again.
+[D-BUS Service]
+Name=org.kde.kded6
+Exec=/bin/false
