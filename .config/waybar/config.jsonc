@@ -5,7 +5,7 @@
   "spacing": 4,
   "modules-left": ["hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
-  "modules-right": ["tray", "hyprland/language", "bluetooth", "pulseaudio", "network", "network#speed", "cpu", "memory", "backlight", "battery"],
+  "modules-right": ["group/tray-drawer", "hyprland/language", "bluetooth", "pulseaudio", "network", "network#speed", "cpu", "memory", "backlight", "battery"],
 
   "hyprland/workspaces": {
     "format": "{icon}",
@@ -97,5 +97,18 @@
     "format": "󰌌 {short}",
     "tooltip-format": "{long}"
   },
-  "tray": { "spacing": 8 }
+  "group/tray-drawer": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 300,
+      "children-class": "tray-hidden",
+      "transition-left-to-right": false
+    },
+    "modules": ["custom/tray-arrow", "tray"]
+  },
+  "custom/tray-arrow": {
+    "format": "\uf053",
+    "tooltip-format": "Tray: hover to show icons"
+  },
+  "tray": { "spacing": 8, "icon-size": 16 }
 }

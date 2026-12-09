@@ -58,3 +58,14 @@ window#waybar {
 
 tooltip { background: alpha(@surface, 0.92); border: 1px solid @primary; border-radius: 8px; }
 tooltip label { padding: 4px 6px; }
+
+/* Tray drawer: only the arrow shows; hovering slides the tray icons out */
+#custom-tray-arrow {
+  padding: 0 9px;
+  margin: 3px 0;
+  border-radius: 8px;
+  color: alpha(@primary, 0.8);
+  transition: background-color 250ms ease, color 250ms ease;
+}
+#custom-tray-arrow:hover { background: alpha(@primary, 0.18); color: @primary; }
+#tray { background: alpha(@primary, 0.10); }
